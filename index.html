@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="You’re invited to a Korean birthday dinner, Wednesday, October 28.">
+<meta name="robots" content="noindex, nofollow">
+<meta property="og:title" content="Eli, you’re invited 💌">
+<meta property="og:description" content="A Korean birthday dinner, cooked by Jasmine.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E💌%3C/text%3E%3C/svg%3E">
+<title>Eli, you’re invited 💌</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Gaegu:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    color-scheme: light;
+    box-sizing: border-box;
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+
+    --bg: #D8EBE2;
+    --bg-dot: #BFD9CC;
+    --paper: #FFFDF9;
+    --paper-2: #F8F1E4;
+    --ink: #2A2320;
+    --ink-soft: #6F635B;
+    --line: #E3D8C8;
+
+    --red: #D94433;
+    --yellow: #F6C544;
+    --blue: #3762B5;
+    --green: #3D9B62;
+    --cream: #F3E3C3;
+    --purple: #8C5AA8;
+    --pink: #F4A5B8;
+
+    --soup: #8FB58C;
+    --soup-dark: #4D7D4B;
+    --bowl: #E4ECF6;
+    --bowl-rim: #5B7FC2;
+    --meat: #B5775C;
+
+    --btn-ink: #FFFDF9;
+    --shadow: 0 20px 44px rgba(42, 35, 32, .16), 0 2px 6px rgba(42, 35, 32, .08);
+
+    --f-latin: "Fredoka", "Gaegu", "Apple SD Gothic Neo", "Noto Sans KR", system-ui, sans-serif;
+    --f-hand: "Gaegu", "Nanum Pen Script", "Apple SD Gothic Neo", "Noto Sans KR", cursive, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      color-scheme: dark;
+      --bg: #151A29;
+      --bg-dot: #222A40;
+      --paper: #262C41;
+      --paper-2: #2F364D;
+      --ink: #F3EDE4;
+      --ink-soft: #B5ACA1;
+      --line: #3E465E;
+      --red: #F26A5D;
+      --yellow: #F8D264;
+      --blue: #86A6EC;
+      --green: #66BD88;
+      --cream: #E6D6B4;
+      --purple: #B48BD0;
+      --pink: #F3ACBE;
+      --soup: #7FA67C;
+      --soup-dark: #3F6B3E;
+      --bowl: #D6DFEE;
+      --bowl-rim: #5B7FC2;
+      --btn-ink: #1C1512;
+      --shadow: 0 20px 44px rgba(0, 0, 0, .45), 0 2px 6px rgba(0, 0, 0, .3);
+    }
+  }
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --bg: #151A29;
+    --bg-dot: #222A40;
+    --paper: #262C41;
+    --paper-2: #2F364D;
+    --ink: #F3EDE4;
+    --ink-soft: #B5ACA1;
+    --line: #3E465E;
+    --red: #F26A5D;
+    --yellow: #F8D264;
+    --blue: #86A6EC;
+    --green: #66BD88;
+    --cream: #E6D6B4;
+    --purple: #B48BD0;
+    --pink: #F3ACBE;
+    --soup: #7FA67C;
+    --soup-dark: #3F6B3E;
+    --bowl: #D6DFEE;
+    --bowl-rim: #5B7FC2;
+    --btn-ink: #1C1512;
+    --shadow: 0 20px 44px rgba(0, 0, 0, .45), 0 2px 6px rgba(0, 0, 0, .3);
+  }
+
+  *, *::before, *::after { box-sizing: inherit; }
+  html {
+    height: 100%;
+    scroll-padding-top: env(safe-area-inset-top, 0px);
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    margin: 0;
+    height: 100%;
+    background: var(--bg);
+    background-image: radial-gradient(var(--bg-dot) 1.3px, transparent 1.4px);
+    background-size: 22px 22px;
+    color: var(--ink);
+    font-family: var(--f-latin);
+    font-size: 17px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+  .hand { font-family: var(--f-hand); }
+  a { color: var(--blue); }
+  button { font: inherit; color: inherit; cursor: pointer; }
+  :focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; border-radius: 6px; }
+  img, svg { max-width: 100%; }
+
+  /* saekdong — the rainbow stripe Koreans put on children’s birthday hanbok */
+  .saekdong {
+    height: 12px;
+    background: repeating-linear-gradient(90deg,
+      var(--red) 0 16px, var(--yellow) 16px 32px, var(--blue) 32px 48px,
+      var(--green) 48px 64px, var(--cream) 64px 80px, var(--purple) 80px 96px);
+  }
+
+  /* ---------- Scene 1: the postcard ---------- */
+  .scene {
+    position: fixed;
+    inset: 0;
+    z-index: 5;
+    display: grid;
+    place-items: center;
+    overflow: auto;
+    padding: calc(env(safe-area-inset-top, 0px) + 18px) 18px calc(env(safe-area-inset-bottom, 0px) + 18px);
+    background: var(--bg);
+    background-image: radial-gradient(var(--bg-dot) 1.3px, transparent 1.4px);
+    background-size: 22px 22px;
+    transition: opacity .55s ease, transform .55s ease;
+  }
+  .scene.out { opacity: 0; transform: translateY(-5%); pointer-events: none; }
+
+  .card-wrap { width: min(100%, 400px); perspective: 1400px; }
+  .postcard {
+    position: relative;
+    height: 78vh;
+    height: clamp(470px, 78svh, 620px);
+    transform-style: preserve-3d;
+    transform: rotate(-2deg);
+    transition: transform .9s cubic-bezier(.2, .75, .2, 1);
+  }
+  .postcard.flipped { transform: rotate(-2deg) rotateY(180deg); }
+  .face {
+    position: absolute;
+    inset: 0;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    background: var(--paper);
+    border-radius: 14px;
+    box-shadow: var(--shadow);
+    overflow: hidden;
+  }
+  .face.front { display: flex; flex-direction: column; padding: 26px 22px 22px; }
+  .face.front > .saekdong { position: absolute; top: 0; left: 0; right: 0; }
+  .face.back {
+    transform: rotateY(180deg);
+    display: grid;
+    place-items: center;
+    text-align: center;
+  }
+  .face.back .yay { font-size: 60px; line-height: 1; margin: 0 0 8px; }
+  .face.back p { margin: 0; color: var(--ink-soft); }
+
+  .pc-top { display: flex; justify-content: space-between; align-items: flex-start; }
+  .pc-head { padding-top: 6px; }
+  .pc-head .title { font-size: 24px; font-weight: 700; line-height: 1; }
+  .pc-head .sub { color: var(--ink-soft); font-size: 15px; line-height: 1.2; }
+  .stamp-area { position: relative; width: 150px; height: 110px; }
+  .stamp { position: absolute; right: 0; top: 0; width: 84px; height: auto; }
+  .stamp text { font-family: var(--f-hand); }
+  .postmark {
+    position: absolute;
+    left: -8px;
+    top: 24px;
+    width: 150px;
+    height: auto;
+    transform: rotate(-12deg);
+    opacity: .78;
+  }
+  .postmark text { font-family: var(--f-latin); font-weight: 700; }
+
+  .pc-msg { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 4px; padding: 6px 0; }
+  .pc-msg .kr { font-size: 32px; font-weight: 700; line-height: 1; margin: 0; }
+  .pc-msg h1 { font-size: 22px; font-weight: 600; line-height: 1.25; margin: 4px 0 4px; letter-spacing: -.01em; }
+  .pc-msg .note { margin: 0; color: var(--ink-soft); font-size: 15px; line-height: 1.4; }
+
+  .pc-addr { border-top: 2px dashed var(--line); padding-top: 10px; font-size: 15px; }
+  .pc-addr div { display: flex; gap: 8px; align-items: baseline; }
+  .pc-addr .lab { font-family: var(--f-hand); font-size: 19px; color: var(--ink-soft); width: 46px; flex: none; }
+
+  .rsvp { margin-top: 12px; display: flex; flex-direction: column; align-items: center; gap: 8px; }
+  .rsvp .q { font-size: 28px; font-weight: 700; margin: 0; line-height: 1; }
+  .btns { display: flex; align-items: center; gap: 18px; }
+  .yes {
+    background: var(--red);
+    color: var(--btn-ink);
+    border: 0;
+    border-radius: 999px;
+    padding: 12px 36px;
+    font-size: 21px;
+    font-weight: 700;
+    letter-spacing: .04em;
+    box-shadow: 0 8px 18px rgba(217, 68, 51, .28);
+    transition: transform .25s cubic-bezier(.3, 1.4, .5, 1);
+  }
+  .yes:active { transform: scale(.96) !important; }
+  .no {
+    background: none;
+    border: 0;
+    padding: 6px 4px;
+    color: var(--ink-soft);
+    font-size: 16px;
+    text-decoration: underline dotted;
+    text-underline-offset: 4px;
+  }
+
+  /* ---------- Scene 2: the invitation ---------- */
+  .invite {
+    max-width: 480px;
+    margin: 0 auto;
+    min-height: 100%;
+    background: var(--paper);
+    box-shadow: var(--shadow);
+    opacity: 0;
+    transform: translateY(18px);
+    transition: opacity .7s ease, transform .7s ease;
+  }
+  .invite.in { opacity: 1; transform: none; }
+
+  .hero { text-align: center; padding: 30px 24px 10px; }
+  .hero .bowl-art { width: 118px; height: 118px; display: block; margin: 0 auto 2px; }
+  .hero .kr { font-size: clamp(44px, 12vw, 58px); font-weight: 700; line-height: 1; margin: 0; }
+  .hero h2 { font-size: 24px; font-weight: 600; margin: 8px 0 6px; }
+  .hero h2:focus { outline: none; }
+  .hero .note { margin: 0 auto; max-width: 30ch; color: var(--ink-soft); font-size: 15px; line-height: 1.4; }
+
+  .block { padding: 24px 24px 26px; border-top: 2px dashed var(--line); }
+  .block h3 { margin: 0 0 14px; display: flex; align-items: baseline; gap: 10px; }
+  .block h3 .hand { font-size: 32px; font-weight: 700; line-height: 1; }
+  .block h3 .en { font-size: 15px; font-weight: 500; color: var(--ink-soft); }
+
+  .facts { margin: 0; padding: 0; list-style: none; }
+  .facts li { display: flex; align-items: baseline; gap: 14px; padding: 6px 0; }
+  .facts .lab { font-family: var(--f-hand); font-size: 22px; font-weight: 700; color: var(--red); width: 62px; flex: none; line-height: 1; }
+  .facts .val { font-size: 18px; font-weight: 500; }
+  .facts .val small { display: block; font-weight: 400; color: var(--ink-soft); font-size: 15px; }
+  .actions { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; margin-top: 12px; padding-left: 76px; }
+  .actions button {
+    background: var(--paper-2);
+    border: 2px solid var(--line);
+    border-radius: 999px;
+    padding: 7px 16px;
+    font-size: 15px;
+    font-weight: 500;
+  }
+  .actions a { font-size: 15px; font-weight: 500; }
+
+  .menu { list-style: none; margin: 0; padding: 0; }
+  .dish { display: flex; gap: 14px; padding: 14px 0; }
+  .dish + .dish { border-top: 1.5px dotted var(--line); }
+  .dish-icon {
+    flex: none;
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background: var(--paper-2);
+    display: grid;
+    place-items: center;
+    font-size: 26px;
+    line-height: 1;
+  }
+  .dish-body { min-width: 0; }
+  .dish-kr { font-family: var(--f-hand); font-size: 30px; font-weight: 700; line-height: 1; margin: 0; }
+  .dish-en { margin: 4px 0 2px; font-weight: 600; font-size: 17px; line-height: 1.3; }
+  .dish-en .rom { font-weight: 400; color: var(--ink-soft); }
+  .dish-desc { margin: 0; font-size: 15px; color: var(--ink-soft); line-height: 1.45; }
+  .dish-link { display: inline-block; margin-top: 6px; font-size: 14px; font-weight: 500; }
+
+  .soup-lead { margin: 0 0 10px; font-weight: 600; font-size: 17px; }
+  .soup-lead .rom { font-weight: 400; color: var(--ink-soft); }
+  .opts { display: grid; gap: 10px; }
+  .opt {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    border: 2px solid var(--line);
+    border-radius: 14px;
+    padding: 12px 14px;
+    cursor: pointer;
+    background: var(--paper);
+    transition: border-color .2s, background .2s;
+  }
+  .opt input { margin: 4px 0 0; width: 20px; height: 20px; accent-color: var(--red); flex: none; }
+  .opt:has(input:checked) { border-color: var(--red); background: var(--paper-2); }
+  .opt:has(input:focus-visible) { outline: 3px solid var(--blue); outline-offset: 2px; }
+  .opt .dish-kr { font-size: 26px; display: block; }
+  .soup-note { margin: 10px 0 0; font-size: 15px; color: var(--ink-soft); min-height: 1.4em; }
+  .soup-links { margin: 8px 0 0; font-size: 14px; font-weight: 500; }
+
+  .gift {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    width: 100%;
+    text-align: left;
+    background: var(--paper-2);
+    border: 2px dashed var(--pink);
+    border-radius: 16px;
+    padding: 14px 16px;
+  }
+  .gift .emoji { font-size: 44px; line-height: 1; transition: transform .2s; }
+  .gift.wiggle .emoji { animation: wiggle .5s ease; }
+  .gift .lab { font-family: var(--f-hand); font-size: 30px; font-weight: 700; line-height: 1; }
+  .gift .lab small { display: block; font-family: var(--f-latin); font-size: 14px; font-weight: 500; color: var(--ink-soft); margin-top: 4px; }
+  .gift-msg { margin: 10px 0 0; font-size: 15px; color: var(--ink-soft); min-height: 1.4em; }
+  .maybe { margin: 16px 0 0; font-size: 15px; color: var(--ink-soft); line-height: 1.5; }
+  .maybe b { font-family: var(--f-hand); font-size: 21px; font-weight: 700; color: var(--ink); }
+
+  .end { text-align: center; padding: 28px 24px 40px; border-top: 2px dashed var(--line); }
+  .end .kr { font-size: 36px; font-weight: 700; line-height: 1; margin: 0 0 4px; }
+  .end p { margin: 0; color: var(--ink-soft); font-size: 15px; }
+  .end .saekdong { width: 96px; margin: 18px auto 0; border-radius: 6px; }
+
+  /* confetti */
+  #confetti { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 20; }
+  #confetti i { position: absolute; top: -24px; display: block; border-radius: 2px; animation: fall linear forwards; }
+  @keyframes fall { to { transform: translateY(112vh) rotate(720deg); opacity: .85; } }
+  @keyframes wiggle {
+    0%, 100% { transform: rotate(0); }
+    20% { transform: rotate(-14deg) scale(1.08); }
+    40% { transform: rotate(12deg) scale(1.08); }
+    60% { transform: rotate(-8deg); }
+    80% { transform: rotate(6deg); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .postcard, .scene, .invite, .yes, .opt { transition: none; }
+    .gift.wiggle .emoji { animation: none; }
+    #confetti i { display: none; }
+  }
+  @media (min-width: 560px) {
+    .invite { margin: 28px auto; border-radius: 18px; overflow: hidden; min-height: 0; }
+  }
+</style>
+</head>
+<body>
+
+<!-- A bowl of miyeokguk with a birthday candle in it; used on the stamp and in the hero -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="bowl" viewBox="0 0 100 100">
+    <g fill="none" stroke="var(--ink-soft)" stroke-width="2.4" stroke-linecap="round" opacity=".55">
+      <path d="M31 38 c-5 -6 5 -10 0 -17"/>
+      <path d="M69 38 c-5 -6 5 -10 0 -17"/>
+      <path d="M38 28 c-4 -5 4 -8 0 -13"/>
+      <path d="M62 28 c-4 -5 4 -8 0 -13"/>
+    </g>
+    <rect x="47" y="31" width="7" height="19" rx="2" fill="var(--pink)" stroke="var(--ink)" stroke-width="1.6"/>
+    <path d="M48 36 h5 M48 41 h5 M48 46 h5" stroke="var(--red)" stroke-width="1.4" stroke-linecap="round"/>
+    <path d="M50.5 31 v-3" stroke="var(--ink)" stroke-width="1.4" stroke-linecap="round"/>
+    <path d="M50.5 19 c5 5 5 9.5 0 10.5 c-5 -1 -5 -5.5 0 -10.5 z" fill="var(--yellow)" stroke="var(--red)" stroke-width="1.4"/>
+    <circle cx="50.5" cy="26" r="1.6" fill="var(--red)"/>
+    <path d="M17 54 h66 c0 19 -12 31 -33 31 s-33 -12 -33 -31 z" fill="var(--bowl)" stroke="var(--ink)" stroke-width="2"/>
+    <path d="M24 70 c8 6 44 6 52 0" fill="none" stroke="var(--bowl-rim)" stroke-width="2.2" stroke-linecap="round"/>
+    <rect x="39" y="85" width="22" height="5" rx="2" fill="var(--bowl)" stroke="var(--ink)" stroke-width="2"/>
+    <ellipse cx="50" cy="54" rx="33" ry="7.5" fill="var(--soup)" stroke="var(--ink)" stroke-width="2"/>
+    <path d="M26 54 q6 -4 12 0 t12 0 t12 0 t12 0" fill="none" stroke="var(--soup-dark)" stroke-width="2.2" stroke-linecap="round"/>
+    <path d="M32 58 q5 -3 10 0 t10 0 t10 0" fill="none" stroke="var(--soup-dark)" stroke-width="1.8" stroke-linecap="round" opacity=".8"/>
+    <circle cx="36" cy="51" r="2.2" fill="var(--meat)"/>
+    <circle cx="62" cy="50" r="2.2" fill="var(--meat)"/>
+    <circle cx="70" cy="56" r="1.8" fill="var(--meat)"/>
+  </symbol>
+</svg>
+
+<div class="scene" id="scene">
+  <div class="card-wrap">
+    <div class="postcard" id="postcard">
+      <div class="face front">
+        <div class="saekdong" aria-hidden="true"></div>
+
+        <div class="pc-top">
+          <div class="pc-head">
+            <div class="hand title">Post card</div>
+            <div class="hand sub">for Eli</div>
+          </div>
+          <div class="stamp-area" aria-hidden="true">
+            <svg class="stamp" viewBox="0 0 100 124">
+              <rect x="3" y="3" width="94" height="118" rx="3" fill="var(--cream)"/>
+              <rect x="3" y="3" width="94" height="118" rx="3" fill="none" stroke="var(--paper)" stroke-width="6" stroke-dasharray="0.1 7.4" stroke-linecap="round"/>
+              <rect x="9" y="9" width="82" height="106" rx="2" fill="none" stroke="var(--ink)" stroke-width="1.2" opacity=".45"/>
+              <use href="#bowl" x="16" y="13" width="68" height="68"/>
+              <text x="50" y="101" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink)">KOREA</text>
+              <text x="50" y="112" text-anchor="middle" font-size="9" fill="var(--ink-soft)">♥ 2026</text>
+            </svg>
+            <svg class="postmark" viewBox="0 0 170 80">
+              <g fill="none" stroke="var(--ink)" stroke-width="2" stroke-linecap="round">
+                <circle cx="40" cy="40" r="34"/>
+                <circle cx="40" cy="40" r="28" stroke-width="1"/>
+                <path d="M84 26 q8 -6 16 0 t16 0 t16 0 t16 0 t16 0"/>
+                <path d="M84 40 q8 -6 16 0 t16 0 t16 0 t16 0 t16 0"/>
+                <path d="M84 54 q8 -6 16 0 t16 0 t16 0 t16 0 t16 0"/>
+              </g>
+              <text x="40" y="37" text-anchor="middle" font-size="12" fill="var(--ink)">OCT 28</text>
+              <text x="40" y="50" text-anchor="middle" font-size="9" fill="var(--ink)">5:30 PM</text>
+            </svg>
+          </div>
+        </div>
+
+        <div class="pc-msg">
+          <p class="hand kr">Dear Eli ♥</p>
+          <h1>You’re invited to a birthday dinner.</h1>
+          <p class="note">Wednesday, October 28.</p>
+        </div>
+
+        <div class="pc-addr">
+          <div><span class="lab">To</span><span>Eli, the birthday boy</span></div>
+          <div><span class="lab">From</span><span>Jasmine, your personal Korean chef</span></div>
+        </div>
+
+        <div class="rsvp">
+          <p class="hand q">Will you come?</p>
+          <div class="btns">
+            <button class="yes" id="yes" type="button">YES</button>
+            <button class="no" id="no" type="button">no</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="face back">
+        <div>
+          <p class="hand yay">Yay! 🎉</p>
+          <p>Opening your invitation…</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<main class="invite" id="invite" hidden>
+  <div class="saekdong" aria-hidden="true"></div>
+
+  <header class="hero">
+    <svg class="bowl-art" aria-hidden="true"><use href="#bowl"/></svg>
+    <p class="hand kr">Happy birthday, Eli!</p>
+    <h2 tabindex="-1">A Korean birthday dinner, cooked by Jasmine 🎂</h2>
+  </header>
+
+  <section class="block">
+    <h3><span class="hand">When and where</span></h3>
+    <ul class="facts">
+      <li><span class="lab">Date</span><span class="val">Wednesday, October 28</span></li>
+      <li><span class="lab">Time</span><span class="val">Around 5:30 PM<small>Come hungry.</small></span></li>
+      <li><span class="lab">Place</span><span class="val">85 Amity St, #203</span></li>
+    </ul>
+    <div class="actions">
+      <button type="button" id="copy">Copy address</button>
+      <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Birthday%20dinner%20%F0%9F%8E%82&amp;dates=20261028T173000/20261028T210000&amp;ctz=America%2FNew_York&amp;location=85%20Amity%20St%2C%20%23203&amp;details=Korean%20birthday%20dinner.%20Come%20hungry." target="_blank" rel="noopener">Add to calendar</a>
+    </div>
+  </section>
+
+  <section class="block">
+    <h3><span class="hand">What’s on the table</span></h3>
+    <ol class="menu">
+
+      <li class="dish">
+        <div class="dish-icon" aria-hidden="true">🍚</div>
+        <div class="dish-body">
+          <p class="dish-kr">쌀밥</p>
+          <p class="dish-en">Steamed white rice <span class="rom">(Ssalbap)</span></p>
+          <p class="dish-desc">The base of every Korean meal; everything else on this table is an excuse to eat more of it.</p>
+        </div>
+      </li>
+
+      <li class="dish">
+        <div class="dish-icon" aria-hidden="true">🍲</div>
+        <div class="dish-body">
+          <p class="soup-lead">Soup <span class="rom">(pick one)</span></p>
+          <div class="opts" role="radiogroup" aria-label="Pick your soup">
+            <label class="opt">
+              <input type="radio" name="soup" value="Miyeokguk">
+              <span>
+                <span class="dish-kr">미역국</span>
+                <span class="dish-en" style="display:block">Seaweed soup with beef <span class="rom">(Miyeokguk)</span></span>
+                <span class="dish-desc" style="display:block">Typical birthday food. Moms eat this after giving birth because it’s so nutritious, so Koreans eat it on every birthday.</span>
+              </span>
+            </label>
+            <label class="opt">
+              <input type="radio" name="soup" value="Sundubu-jjigae">
+              <span>
+                <span class="dish-kr">순두부찌개</span>
+                <span class="dish-en" style="display:block">Soft tofu stew <span class="rom">(Sundubu-jjigae)</span></span>
+                <span class="dish-desc" style="display:block">Spicy, bubbling stew with silky soft tofu and an egg cracked on top; the coziest thing in a Korean kitchen.</span>
+              </span>
+            </label>
+          </div>
+          <p class="soup-note" id="soupNote" aria-live="polite">Tap the one you want.</p>
+          <p class="soup-links">Recipes: <a href="https://www.maangchi.com/recipe/miyeokguk" target="_blank" rel="noopener">Miyeokguk</a> or <a href="https://www.maangchi.com/recipe/sundubu-jjigae" target="_blank" rel="noopener">Sundubu-jjigae</a> (Maangchi)</p>
+        </div>
+      </li>
+
+      <li class="dish">
+        <div class="dish-icon" aria-hidden="true">🐟</div>
+        <div class="dish-body">
+          <p class="dish-kr">장어구이</p>
+          <p class="dish-en">Grilled eel <span class="rom">(Jangeo-gui)</span></p>
+          <p class="dish-desc">Eel grilled with a sweet soy glaze; Koreans say it’s good for stamina, and the tail is traditionally saved for the men.</p>
+          <a class="dish-link" href="https://www.koreajoongangdaily.com/korea/jangeo-gui-grilled-sea-eel/11377573" target="_blank" rel="noopener">Recipe (Korea JoongAng Daily)</a>
+        </div>
+      </li>
+
+      <li class="dish">
+        <div class="dish-icon" aria-hidden="true">🍳</div>
+        <div class="dish-body">
+          <p class="dish-kr">계란말이</p>
+          <p class="dish-en">Rolled omelette <span class="rom">(Gyeran-mari)</span></p>
+          <p class="dish-desc">Fluffy egg rolled up in layers with chopped veggies; every Korean kid’s lunchbox favorite.</p>
+          <a class="dish-link" href="https://www.maangchi.com/recipe/gyeran-mari" target="_blank" rel="noopener">Maangchi’s recipe</a>
+        </div>
+      </li>
+
+      <li class="dish">
+        <div class="dish-icon" aria-hidden="true">🥞</div>
+        <div class="dish-body">
+          <p class="dish-kr">김치전</p>
+          <p class="dish-en">Kimchi pancake <span class="rom">(Kimchijeon)</span></p>
+          <p class="dish-desc">Crispy, tangy pancake made from chopped kimchi; best eaten straight out of the pan.</p>
+          <a class="dish-link" href="https://www.maangchi.com/recipe/kimchijeon" target="_blank" rel="noopener">Maangchi’s recipe</a>
+        </div>
+      </li>
+
+    </ol>
+  </section>
+
+  <section class="block">
+    <h3><span class="hand">Dessert</span></h3>
+    <button class="gift" id="gift" type="button">
+      <span class="emoji" aria-hidden="true">🎁</span>
+      <span class="lab">Surprise<small>Tap it if you must.</small></span>
+    </button>
+    <p class="gift-msg" id="giftMsg" aria-live="polite"></p>
+    <p class="maybe">…and maybe some <b>떡</b> (tteok, chewy rice cakes Koreans share to celebrate) and <b>단감</b> (dangam, sweet persimmon, perfectly in season right now) if you still have room.</p>
+  </section>
+
+  <footer class="end">
+    <p class="hand kr">See you Wednesday 🩷</p>
+    <p>With love (and a lot of garlic), Jasmine</p>
+    <div class="saekdong" aria-hidden="true"></div>
+  </footer>
+</main>
+
+<div id="confetti" aria-hidden="true"></div>
+
+<script>
+  (function () {
+    var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var scene = document.getElementById('scene');
+    var postcard = document.getElementById('postcard');
+    var invite = document.getElementById('invite');
+    var yes = document.getElementById('yes');
+    var no = document.getElementById('no');
+    var opened = false;
+
+    function confetti() {
+      if (reduced) return;
+      var colors = ['#D94433', '#F6C544', '#3762B5', '#3D9B62', '#F4A5B8', '#8C5AA8'];
+      var box = document.getElementById('confetti');
+      for (var i = 0; i < 110; i++) {
+        var p = document.createElement('i');
+        p.style.left = (Math.random() * 100) + 'vw';
+        p.style.background = colors[i % colors.length];
+        p.style.width = (6 + Math.random() * 6) + 'px';
+        p.style.height = (9 + Math.random() * 9) + 'px';
+        p.style.transform = 'rotate(' + (Math.random() * 360) + 'deg)';
+        p.style.animationDelay = (Math.random() * 0.5) + 's';
+        p.style.animationDuration = (1.7 + Math.random() * 1.4) + 's';
+        box.appendChild(p);
+      }
+      setTimeout(function () { box.innerHTML = ''; }, 3800);
+    }
+
+    function open() {
+      if (opened) return;
+      opened = true;
+      confetti();
+      postcard.classList.add('flipped');
+      var t1 = reduced ? 0 : 1050;
+      var t2 = reduced ? 50 : 1750;
+      setTimeout(function () {
+        scene.classList.add('out');
+        invite.hidden = false;
+        window.scrollTo(0, 0);
+        requestAnimationFrame(function () {
+          requestAnimationFrame(function () { invite.classList.add('in'); });
+        });
+      }, t1);
+      setTimeout(function () {
+        scene.style.display = 'none';
+        var h = invite.querySelector('h2');
+        if (h) h.focus({ preventScroll: true });
+      }, t2);
+    }
+
+    yes.addEventListener('click', open);
+
+    var noLines = ['no', 'no? 🥺', 'pretty please', 'the eel is really good', 'ok fine, yes'];
+    var n = 0;
+    no.addEventListener('click', function () {
+      n++;
+      if (n >= noLines.length) { open(); return; }
+      no.textContent = noLines[n];
+      yes.style.transform = 'scale(' + (1 + n * 0.13) + ')';
+    });
+
+    // copy address
+    var copy = document.getElementById('copy');
+    var address = '85 Amity St, #203';
+    copy.addEventListener('click', function () {
+      var done = function (ok) {
+        copy.textContent = ok ? 'Copied' : address;
+        setTimeout(function () { copy.textContent = 'Copy address'; }, 1800);
+      };
+      try {
+        navigator.clipboard.writeText(address).then(function () { done(true); }, function () { done(false); });
+      } catch (e) { done(false); }
+    });
+
+    // soup pick
+    var note = document.getElementById('soupNote');
+    var radios = document.querySelectorAll('input[name="soup"]');
+    for (var r = 0; r < radios.length; r++) {
+      radios[r].addEventListener('change', function (e) {
+        note.textContent = e.target.value + ' it is. Tell me, so I actually make it 😉';
+      });
+    }
+
+    // dessert
+    var gift = document.getElementById('gift');
+    var giftMsg = document.getElementById('giftMsg');
+    var giftLines = ['Still a surprise 😌', 'Nice try.', 'You’ll find out on Wednesday 🎂', 'Patience, Eli.'];
+    var g = 0;
+    gift.addEventListener('click', function () {
+      giftMsg.textContent = giftLines[g % giftLines.length];
+      g++;
+      gift.classList.remove('wiggle');
+      void gift.offsetWidth;
+      gift.classList.add('wiggle');
+    });
+  })();
+</script>
+</body>
+</html>
